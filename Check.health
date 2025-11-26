@@ -1,0 +1,28 @@
+local Players = game:GetService("Players")
+
+-- Hàm kiểm tra health 1 player
+local function CheckHealth(plr)
+    if not plr.Character then return end
+    local humanoid = plr.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        print(plr.Name .. " | Health: " .. humanoid.Health .. "/" .. humanoid.MaxHealth)
+    end
+end
+
+-- Kiểm tra health tất cả player mỗi 1 giây
+task.spawn(function()
+    while true do
+        task.wait(1)
+        for _, plr in ipairs(Players:GetPlayers()) do
+            CheckHealth(plr)
+        end
+    end
+end)
+
+-- Auto check khi player respawn
+Players.PlayerAdded:Connect(function(plr)
+    plr.CharacterAdded:Connect(function()
+        task.wait(1)
+        CheckHealth(plr)
+    end)
+end)
